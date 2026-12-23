@@ -764,6 +764,7 @@ impl LedgerEntryCache {
     /// Removes every cached entry.
     pub fn clear(&self) {
         self.entries.borrow_mut().clear();
+        self.save_disk();
     }
 
     fn get(&self, key: &str) -> Option<Option<LedgerEntryResult>> {
